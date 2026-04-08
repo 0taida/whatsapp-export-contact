@@ -8,6 +8,8 @@
         "test": "mocha tests --recursive --timeout 5000",
         "test-single": "mocha",
         "shell": "node --experimental-repl-await ./shell.js",
+        "export:contacts:csv": "node ./scripts/export-contacts-csv.js",
+        "export:contacts:xlsx": "node ./scripts/export-contacts-xlsx.js",
         "generate-docs": "npx jsdoc --configure .jsdoc.json --verbose",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
@@ -39,10 +41,10 @@
         "mime": "^3.0.0",
         "node-fetch": "^2.6.9",
         "node-webpmux": "3.1.7",
-        "puppeteer": "^24.31.0"
+        "puppeteer": "^24.31.0",
+        "xlsx": "^0.18.5"
     },
     "devDependencies": {
-        "is-ci": "^4.1.0",
         "@commitlint/cli": "^20.4.1",
         "@commitlint/config-conventional": "^20.4.1",
         "@types/node-fetch": "^2.5.12",
@@ -54,6 +56,7 @@
         "eslint-plugin-mocha": "^10.0.3",
         "eslint-plugin-prettier": "^5.5.5",
         "husky": "^9.1.7",
+        "is-ci": "^4.1.0",
         "jsdoc": "^3.6.4",
         "jsdoc-baseline": "^0.1.5",
         "lint-staged": "^16.2.7",
