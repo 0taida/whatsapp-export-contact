@@ -71,6 +71,25 @@ client.initialize();
 Take a look at [example.js][examples] for additional examples and use cases.  
 For more details on saving and restoring sessions, check out the [Authentication Strategies][auth-strategies].
 
+## Exporting contacts (local scripts)
+
+This repo adds optional scripts under [`scripts/`](scripts/) that log in to WhatsApp Web (QR on first run, session saved with `LocalAuth`) and export your contact/chat list to **CSV** or **Excel** (`.xlsx`). They combine `getContacts()` and `getChats()` so you also get people you have chatted with but did not save in your phone book, including group rows where `is_group` is set.
+
+Display names use contact fields and business profile data where available; for many **business** accounts and **LID**‑linked 1:1 chats, names and phone numbers are resolved more reliably via `getContactById`, `businessProfile`, and `getContactLidAndPhone` (real phone digits in the `number` column when WhatsApp exposes them).
+
+**Run from the repository root:**
+
+```sh
+npm install
+npm run export:contacts:csv
+# or
+npm run export:contacts:xlsx
+```
+
+Files are written next to the project: `whatsapp_contacts_export.csv` or `whatsapp_contacts_export.xlsx`.
+
+Full column list, behavior, and Linux/Chromium sandbox notes: [scripts/EXPORT_CONTACTS.md](scripts/EXPORT_CONTACTS.md).
+
 ## Supported features
 
 | Feature                                          | Status                                       |
